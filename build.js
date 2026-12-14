@@ -186,6 +186,39 @@ const C = [
     texto: '<p>IMC = peso (kg) ÷ estatura (m)². Rangos de la OMS: menos de 18.5 bajo peso; 18.5 a 24.9 normal; 25 a 29.9 sobrepeso; 30 o más obesidad. El IMC es una referencia, no un diagnóstico; consulta a un profesional de la salud.</p>',
     fuente: 'Organización Mundial de la Salud (clasificación del IMC para adultos).',
   },
+  // ---- Agregadas 2026-12-14 ----
+  {
+    slug: 'vacaciones-mexico', pais: 'MX', titulo: 'Calculadora de vacaciones México 2026 (días por antigüedad)',
+    desc: 'Calcula cuántos días de vacaciones te corresponden en México según tu antigüedad, con la reforma de Vacaciones Dignas, y cuánto te deben pagar por ellos.',
+    campos: [['anios', 'Años cumplidos de servicio (mínimo 1)', 1], ['diario', 'Salario diario', 400]],
+    fn: v => { const a = Math.max(1, Math.floor(v.anios)); const d = a <= 5 ? 10 + 2 * a : 20 + 2 * Math.floor((a - 1) / 5); return [['Días de vacaciones que te corresponden', d, 'n'], ['Pago por esos días de vacaciones', d * v.diario, 'm']]; },
+    texto: '<p>Desde el 1 de enero de 2023, la reforma conocida como Vacaciones Dignas cambió el artículo 76 de la Ley Federal del Trabajo. Un trabajador con más de un año de servicios tiene derecho a 12 días laborables de vacaciones pagadas. En los años siguientes el periodo sube dos días por cada año: 14 días con dos años, 16 con tres, 18 con cuatro y 20 con cinco. Después del quinto año el periodo aumenta dos días por cada cinco años de servicio: 22 días entre el sexto y el décimo año, 24 entre el undécimo y el decimoquinto, y así sucesivamente.</p><p>Esta calculadora aplica esa escala a los años cumplidos que captures y multiplica los días por tu salario diario para estimar el pago. Recuerda que, además del pago de las vacaciones, el artículo 80 prevé una prima vacacional adicional, que puedes calcular en la calculadora de prima vacacional de este sitio. El patrón debe entregar cada año una constancia con la antigüedad, los días que te corresponden y la fecha de disfrute.</p><p><b>Fórmula:</b> hasta 5 años, días = 10 + 2 × años; después, días = 20 + 2 × el número entero de ((años − 1) ÷ 5).</p>',
+    fuente: 'Ley Federal del Trabajo, artículo 76 (reforma publicada en el DOF el 27 de diciembre de 2022, vigente desde el 1 de enero de 2023). Contratos colectivos pueden mejorar estos mínimos.',
+  },
+  {
+    slug: 'prima-vacacional-mexico', pais: 'MX', titulo: 'Calculadora de prima vacacional México (25 %)',
+    desc: 'Calcula la prima vacacional en México: el 25 % mínimo sobre el salario de tus días de vacaciones, y el total que recibirías.',
+    campos: [['diario', 'Salario diario', 400], ['dias', 'Días de vacaciones que vas a disfrutar', 12], ['pct', 'Porcentaje de prima (mínimo legal 25)', 25]],
+    fn: v => { const sal = v.diario * v.dias; const prima = sal * v.pct / 100; return [['Salario de los días de vacaciones', sal, 'm'], ['Prima vacacional', prima, 'm'], ['Total (vacaciones + prima)', sal + prima, 'm']]; },
+    texto: '<p>La prima vacacional es un pago adicional que la empresa debe cubrir a quien disfruta de su periodo de vacaciones. El artículo 80 de la Ley Federal del Trabajo dispone que los trabajadores tendrán derecho a una prima no menor de veinticinco por ciento sobre los salarios que les correspondan durante el periodo de vacaciones. Es decir, primero se determina cuánto ganarías en los días que descansas y a esa cantidad se le suma al menos una cuarta parte más.</p><p>La reforma de 2023 aumentó los días de vacaciones, pero no modificó el porcentaje de la prima: sigue siendo 25 % como mínimo, por lo que al haber más días de descanso también crece el monto en pesos. Algunas empresas pactan un porcentaje mayor en el contrato individual o colectivo, por eso la calculadora te deja cambiar el porcentaje. Esta calculadora no calcula impuestos: el tratamiento fiscal de la prima depende de la ley del ISR y de tu situación particular.</p><p><b>Fórmula:</b> prima = salario diario × días de vacaciones × porcentaje ÷ 100.</p>',
+    fuente: 'Ley Federal del Trabajo, artículo 80 (prima no menor de 25 % sobre los salarios del periodo de vacaciones).',
+  },
+  {
+    slug: 'ptu-mexico', pais: 'MX', titulo: 'Calculadora de PTU México (reparto de utilidades)',
+    desc: 'Estima tu PTU en México: el 10 % de la renta gravable repartido mitad por días trabajados y mitad por salarios, con el tope de tres meses.',
+    campos: [['renta', 'Renta gravable de la empresa (base para el 10 %)', 1000000], ['dias', 'Tus días trabajados en el año', 365], ['dtot', 'Suma de días trabajados de todos los trabajadores', 3650], ['sal', 'Tu salario devengado en el año', 100000], ['stot', 'Suma de salarios devengados de todos los trabajadores', 1000000], ['diario', 'Tu salario diario (para el tope de 3 meses)', 300], ['prom', 'Promedio de tu PTU de los últimos 3 años (0 si no aplica)', 0]],
+    fn: v => { const u = v.renta * 0.10; const pd = v.dtot === 0 ? 0 : u / 2 * v.dias / v.dtot; const ps = v.stot === 0 ? 0 : u / 2 * v.sal / v.stot; const bruto = pd + ps; const tope = Math.max(v.diario * 90, v.prom); return [['Utilidad total a repartir (10 %)', u, 'm'], ['Parte por días trabajados', pd, 'm'], ['Parte por salarios', ps, 'm'], ['PTU sin tope', bruto, 'm'], ['Tope aplicable (el mayor entre 90 días de salario y el promedio de 3 años)', tope, 'm'], ['PTU estimada a recibir', Math.min(bruto, tope), 'm']]; },
+    texto: '<p>La participación de los trabajadores en las utilidades (PTU) es un derecho previsto en la Constitución y en la Ley Federal del Trabajo. La tasa es de 10 % de la renta gravable de la empresa, determinada conforme a la Ley del ISR. Ese monto se divide en dos mitades iguales: una se reparte según los días trabajados por cada persona durante el año, sin importar cuánto ganó, y la otra en proporción a los salarios devengados.</p><p>Desde la reforma de 2021, el artículo 127 fracción VIII fija un límite: la PTU individual no puede superar tres meses de salario, o bien el promedio de lo recibido por PTU en los últimos tres años, aplicando lo que resulte más favorable. Esta calculadora usa 90 días de salario diario como tres meses. Para obtener los datos de la empresa (sumas de días y de salarios) revisa la relación de reparto que debe entregarte tu patrón. Es una estimación: los trabajadores de confianza, los eventuales y otros casos tienen reglas específicas en los artículos 124 a 127.</p><p><b>Fórmula:</b> PTU = 10 % × renta × [½ × días propios ÷ días totales + ½ × salario propio ÷ salarios totales].</p>',
+    fuente: 'Constitución, art. 123 apartado A fracción IX; Ley Federal del Trabajo, arts. 117, 123 y 127 fracción VIII. Resultado referencial.',
+  },
+  {
+    slug: 'vacaciones-guatemala', pais: 'GT', titulo: 'Calculadora de vacaciones Guatemala (15 días hábiles)',
+    desc: 'Calcula el pago de tus vacaciones en Guatemala: 15 días hábiles por año de servicio, completos o proporcionales a los meses trabajados.',
+    campos: [['salario', 'Salario ordinario mensual', 4002.28], ['meses', 'Meses trabajados desde tu último periodo de vacaciones (12 = año completo)', 12]],
+    fn: v => { const m = Math.min(Math.max(v.meses, 0), 12); const dias = 15 * m / 12; const diario = v.salario / 30; return [['Días hábiles de vacaciones', dias, 'n'], ['Salario diario (mensual ÷ 30)', diario, 'm'], ['Pago de vacaciones', diario * dias, 'm']]; },
+    texto: '<p>En Guatemala, toda persona trabajadora tiene derecho a un periodo de vacaciones remuneradas después de cada año de servicios continuos. El artículo 130 del Código de Trabajo establece un mínimo de quince días hábiles. Los días hábiles son los de trabajo normal, por lo que los días de descanso semanal y los asuetos oficiales no cuentan como vacaciones.</p><p>Si la relación laboral termina antes de cumplir el año, el trabajador tiene derecho a recibir la parte proporcional al tiempo trabajado; esta calculadora usa la proporción de meses sobre 12 para estimarla. Para convertir el salario mensual en diario se usa la convención de dividir entre 30, que es la práctica más común, aunque en un caso concreto pueden influir el salario ordinario promedio y los pagos por unidad de obra o comisiones. El Código también exige un mínimo de 150 días trabajados en el año para generar el derecho, y que las vacaciones se gocen de forma efectiva, no se pueden compensar en dinero mientras continúa el contrato.</p><p><b>Fórmula:</b> pago = salario mensual ÷ 30 × 15 × meses ÷ 12.</p>',
+    fuente: 'Código de Trabajo de Guatemala (Decreto 1441), artículo 130 y siguientes. Resultado referencial; consulta al Ministerio de Trabajo para tu caso.',
+  },
 ];
 
 const fmtJS = `
@@ -247,6 +280,11 @@ const checks = [
   ['margen 100->150: 33.33 % y markup 50 %', ok(t('margen-de-ganancia-y-markup', { costo: 100, precio: 150, mm: 30 })[1][1], 33.33) && ok(t('margen-de-ganancia-y-markup', { costo: 100, precio: 150, mm: 30 })[2][1], 50)],
   ['IMC 70 kg 170 cm -> 24.22', ok(t('calculadora-imc', { kg: 70, cm: 170 })[0][1], 24.22)],
   ['interés simple 10000 6 % 3 años -> 1800', ok(t('interes-simple', { capital: 10000, tasa: 6, anios: 3 })[0][1], 1800)],
+  ['vacaciones MX: 1 año 12 d, 5 años 20 d, 6 años 22 d, 11 años 24 d', t('vacaciones-mexico', { anios: 1, diario: 100 })[0][1] === 12 && t('vacaciones-mexico', { anios: 5, diario: 100 })[0][1] === 20 && t('vacaciones-mexico', { anios: 6, diario: 100 })[0][1] === 22 && t('vacaciones-mexico', { anios: 11, diario: 100 })[0][1] === 24],
+  ['prima vacacional MX 400 x 12 d -> 1200', ok(t('prima-vacacional-mexico', { diario: 400, dias: 12, pct: 25 })[1][1], 1200)],
+  ['PTU MX renta 1,000,000, 10 % de días y 10 % de salarios -> 10000', ok(t('ptu-mexico', { renta: 1000000, dias: 365, dtot: 3650, sal: 100000, stot: 1000000, diario: 1000, prom: 0 })[5][1], 10000)],
+  ['PTU MX tope 3 meses: 300 diario -> máx 27000', ok(t('ptu-mexico', { renta: 100000000, dias: 365, dtot: 3650, sal: 100000, stot: 1000000, diario: 300, prom: 0 })[5][1], 27000)],
+  ['vacaciones GT 6000 mensual, 12 meses -> 3000', ok(t('vacaciones-guatemala', { salario: 6000, meses: 12 })[2][1], 3000)],
 ];
 checks.forEach(([n, r]) => console.log((r ? 'OK   ' : 'FALLA'), n));
 console.log('Páginas generadas:', C.length + 1, '->', OUT);

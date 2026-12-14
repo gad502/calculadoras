@@ -29,3 +29,4 @@ ISR Guatemala, ISR México, IRPF España, jubilaciones, paro España, recargo no
 
 ## Hecho
 (la tarea anota aquí cada día)
+- 2026-12-14: vacaciones-mexico (LFT art. 76), prima-vacacional-mexico (LFT art. 80, 25 %), ptu-mexico (10 %, mitad días/mitad salarios, tope art. 127 VIII), vacaciones-guatemala (Código de Trabajo art. 130, 15 días hábiles). Pendiente en cola: finiquito-liquidacion-mexico (no se pudo confirmar el texto oficial completo; se intenta otro día).
