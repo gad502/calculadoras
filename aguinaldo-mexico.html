@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de aguinaldo México 2026</title><meta name="description" content="Calcula tu aguinaldo en México (mínimo 15 días de salario) y la parte exenta de ISR con la UMA 2026."><style>*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7fb;color:#1c1f2a;line-height:1.55}
+header{background:#2d1b6b;color:#fff;padding:16px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+main{max-width:760px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px #0001;margin-bottom:18px}
+label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;padding:10px;font-size:1rem;border:1px solid #bbb;border-radius:8px}
+button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.res{margin-top:16px}.res div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.res b{color:#2d1b6b}
+.aviso{font-size:.85rem;color:#555}ul.l{list-style:none;padding:0}ul.l li{padding:8px 0;border-bottom:1px solid #eee}a{color:#2d1b6b}footer{text-align:center;color:#666;font-size:.85rem;padding:24px}</style></head><body>
+<header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de aguinaldo México 2026</h1><p>Calcula tu aguinaldo en México (mínimo 15 días de salario) y la parte exenta de ISR con la UMA 2026.</p><label for="diario">Salario diario</label><input id="diario" type="number" step="any" value="400"><label for="dias">Días de aguinaldo que te dan (mínimo 15)</label><input id="dias" type="number" step="any" value="15"><label for="trab">Días trabajados en el año (máx. 365)</label><input id="trab" type="number" step="any" value="365"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
+<div class="card"><p>La Ley Federal del Trabajo establece un mínimo de 15 días de salario de aguinaldo por un año completo, y debe pagarse antes del 20 de diciembre. Si trabajaste menos del año, se paga proporcional. Están exentos de ISR hasta 30 veces la UMA diaria (UMA 2026: $117.31).</p><p><b>Fórmula:</b> aguinaldo = salario diario × días de aguinaldo × días trabajados ÷ 365.</p><p class="aviso"><b>Fuente:</b> Ley Federal del Trabajo art. 87; UMA 2026 publicada por el INEGI.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
+<script>
+function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+  return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+const FN=v => { const a = v.diario * v.dias * Math.min(v.trab, 365) / 365; const ex = 30 * 117.31; return [['Aguinaldo bruto', a, 'm'], ['Parte exenta de ISR (30 UMA = ' + ex.toFixed(2) + ')', Math.min(a, ex), 'm'], ['Parte gravada', Math.max(a - ex, 0), 'm']]; };const IDS=["diario","dias","trab"];const MON="$";const LOC="es-MX";
+function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+calc();</script></main>
+<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de sueldo neto Argentina (aportes 17 %)</title><meta name="description" content="Calcula tu sueldo neto en Argentina descontando jubilación 11 %, obra social 3 % y PAMI 3 %."><style>*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7fb;color:#1c1f2a;line-height:1.55}
+header{background:#2d1b6b;color:#fff;padding:16px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+main{max-width:760px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px #0001;margin-bottom:18px}
+label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;padding:10px;font-size:1rem;border:1px solid #bbb;border-radius:8px}
+button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.res{margin-top:16px}.res div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.res b{color:#2d1b6b}
+.aviso{font-size:.85rem;color:#555}ul.l{list-style:none;padding:0}ul.l li{padding:8px 0;border-bottom:1px solid #eee}a{color:#2d1b6b}footer{text-align:center;color:#666;font-size:.85rem;padding:24px}</style></head><body>
+<header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de sueldo neto Argentina (aportes 17 %)</h1><p>Calcula tu sueldo neto en Argentina descontando jubilación 11 %, obra social 3 % y PAMI 3 %.</p><label for="bruto">Sueldo bruto mensual</label><input id="bruto" type="number" step="any" value="1000000"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
+<div class="card"><p>Los aportes del trabajador en relación de dependencia son del 17 %: 11 % jubilación, 3 % obra social y 3 % PAMI. No incluye cuota sindical ni Impuesto a las Ganancias, que dependen de cada caso.</p><p class="aviso"><b>Fuente:</b> Normativa previsional argentina. Resultado referencial.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
+<script>
+function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+  return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+const FN=v => [['Jubilación 11 %', v.bruto * 0.11, 'm'], ['Obra social 3 %', v.bruto * 0.03, 'm'], ['PAMI (Ley 19.032) 3 %', v.bruto * 0.03, 'm'], ['Total de aportes 17 %', v.bruto * 0.17, 'm'], ['Sueldo neto', v.bruto * 0.83, 'm']];const IDS=["bruto"];const MON="$";const LOC="es-AR";
+function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+calc();</script></main>
+<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

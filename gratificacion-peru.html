@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de gratificación Perú (julio y diciembre)</title><meta name="description" content="Calcula tu gratificación de julio o diciembre en Perú, con la bonificación extraordinaria de 9 %."><style>*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7fb;color:#1c1f2a;line-height:1.55}
+header{background:#2d1b6b;color:#fff;padding:16px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+main{max-width:760px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px #0001;margin-bottom:18px}
+label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;padding:10px;font-size:1rem;border:1px solid #bbb;border-radius:8px}
+button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.res{margin-top:16px}.res div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.res b{color:#2d1b6b}
+.aviso{font-size:.85rem;color:#555}ul.l{list-style:none;padding:0}ul.l li{padding:8px 0;border-bottom:1px solid #eee}a{color:#2d1b6b}footer{text-align:center;color:#666;font-size:.85rem;padding:24px}</style></head><body>
+<header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de gratificación Perú (julio y diciembre)</h1><p>Calcula tu gratificación de julio o diciembre en Perú, con la bonificación extraordinaria de 9 %.</p><label for="rem">Remuneración mensual computable</label><input id="rem" type="number" step="any" value="2500"><label for="meses">Meses completos trabajados en el semestre (máx. 6)</label><input id="meses" type="number" step="any" value="6"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
+<div class="card"><p>En Perú se paga una gratificación en julio y otra en diciembre, equivalente a una remuneración mensual por semestre completo. Por cada mes completo se paga 1/6. Además se añade 9 % como bonificación extraordinaria (equivale al aporte a EsSalud).</p><p class="aviso"><b>Fuente:</b> Ley 27735 y Ley 30334 (Perú). Resultado referencial.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
+<script>
+function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+  return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+const FN=v => { const m = Math.min(v.meses, 6); const g = v.rem / 6 * m; return [['Gratificación', g, 'm'], ['Bonificación extraordinaria 9 %', g * 0.09, 'm'], ['Total a recibir', g * 1.09, 'm']]; };const IDS=["rem","meses"];const MON="S/";const LOC="es-PE";
+function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+calc();</script></main>
+<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>
