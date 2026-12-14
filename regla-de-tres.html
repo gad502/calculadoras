@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de regla de tres simple</title><meta name="description" content="Resuelve una regla de tres simple directa o inversa: si A es a B, entonces C es a X."><style>*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7fb;color:#1c1f2a;line-height:1.55}
+header{background:#2d1b6b;color:#fff;padding:16px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+main{max-width:760px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px #0001;margin-bottom:18px}
+label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;padding:10px;font-size:1rem;border:1px solid #bbb;border-radius:8px}
+button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.res{margin-top:16px}.res div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.res b{color:#2d1b6b}
+.aviso{font-size:.85rem;color:#555}ul.l{list-style:none;padding:0}ul.l li{padding:8px 0;border-bottom:1px solid #eee}a{color:#2d1b6b}footer{text-align:center;color:#666;font-size:.85rem;padding:24px}</style></head><body>
+<header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de regla de tres simple</h1><p>Resuelve una regla de tres simple directa o inversa: si A es a B, entonces C es a X.</p><label for="a">A</label><input id="a" type="number" step="any" value="4"><label for="b">B</label><input id="b" type="number" step="any" value="20"><label for="c">C</label><input id="c" type="number" step="any" value="10"><label for="tipo">Tipo (1 = directa, 2 = inversa)</label><input id="tipo" type="number" step="any" value="1"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
+<div class="card"><p>Directa: X = B × C ÷ A. Inversa: X = A × B ÷ C. Ejemplo: si 4 cuadernos cuestan 20, 10 cuadernos cuestan 50 (directa).</p><p class="aviso"><b>Fuente:</b> Aritmética básica.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
+<script>
+function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+  return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+const FN=v => [['Resultado X', v.tipo == 2 ? (v.c === 0 ? 0 : v.a * v.b / v.c) : (v.a === 0 ? 0 : v.b * v.c / v.a), 'n2']];const IDS=["a","b","c","tipo"];const MON="";const LOC="es-ES";
+function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+calc();</script></main>
+<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>
