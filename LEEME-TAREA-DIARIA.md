@@ -1,0 +1,31 @@
+# Tarea diaria: agregar calculadoras nuevas
+
+Sitio: https://gad502.github.io/calculadoras/ (GitHub Pages, rama main, raíz). Idioma: español.
+Generador: `build.js` (en la raíz del repo) (Node). Se ejecuta con `OUT_DIR=. SITE_URL=https://gad502.github.io/calculadoras node build.js` y escribe las páginas directamente en la raíz del repo (OUT_DIR=.), junto a index.html, sitemap.xml y robots.txt.
+
+## Reglas
+1. Agrega entre 3 y 5 calculadoras por día, no más (Google castiga páginas masivas casi iguales). Cada una con texto explicativo PROPIO y distinto, mínimo 120 palabras, y con "fuente".
+2. Solo fórmulas confirmadas en una fuente oficial o muy conocida (ley, SAT, SUNAT, DIAN, AFIP, Agencia Tributaria, IGSS). Verifica con búsqueda web. Si hay duda, NO la publiques y anótala en la sección "Descartadas".
+3. Antes de publicar, agrega una prueba en build.js con un ejemplo conocido; el build debe imprimir OK en todas. Si alguna dice FALLA, no publiques.
+4. No inventes tasas ni cifras. Mantén los años de UMA, SMMLV, etc. al día solo con fuente.
+5. Mantén sitemap.xml y la portada (index.html) actualizados (lo hace build.js).
+6. Haz commit directo a main con el mensaje "Agrega calculadoras: <nombres>". Si no puedes escribir en main, abre un pull request.
+7. Al final, anota en la sección "Hecho" qué publicaste.
+
+## Cola (en este orden)
+- finiquito-liquidacion-mexico (verificar LFT)
+- vacaciones-mexico (LFT reforma 2023: 12 días el año 1, +2 por año hasta 20)
+- prima-vacacional-mexico (25 %)
+- ptu-mexico (reparto de utilidades, 10 %)
+- vacaciones-guatemala (15 días hábiles)
+- indemnizacion-guatemala (verificar Código de Trabajo art. 82)
+- cesantias-colombia, prima-servicios-colombia, vacaciones-colombia
+- iva-mexico (16 %), iva-espana (21 %), iva-colombia (19 %), iva-argentina (21 %)
+- calculadora-de-edad, calculadora-de-dias-entre-fechas, calculadora-de-propina
+- conversor de porcentaje a fracción, calculadora-de-promedio, calculadora-de-ahorro-meta
+
+## Descartadas (sin fórmula confirmada)
+ISR Guatemala, ISR México, IRPF España, jubilaciones, paro España, recargo nocturno Colombia, retención de IVA.
+
+## Hecho
+(la tarea anota aquí cada día)
