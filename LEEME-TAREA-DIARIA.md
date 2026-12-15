@@ -25,8 +25,9 @@ Generador: `build.js` (en la raíz del repo) (Node). Se ejecuta con `OUT_DIR=. S
 - conversor de porcentaje a fracción, calculadora-de-promedio, calculadora-de-ahorro-meta
 
 ## Descartadas (sin fórmula confirmada)
-ISR Guatemala, ISR México, IRPF España, jubilaciones, paro España, recargo nocturno Colombia, retención de IVA.
+indemnización Guatemala (art. 82, sin texto oficial confirmado), ISR Guatemala, ISR México, IRPF España, jubilaciones, paro España, recargo nocturno Colombia, retención de IVA.
 
 ## Hecho
 (la tarea anota aquí cada día)
 - 2026-12-14: vacaciones-mexico (LFT art. 76), prima-vacacional-mexico (LFT art. 80, 25 %), ptu-mexico (10 %, mitad días/mitad salarios, tope art. 127 VIII), vacaciones-guatemala (Código de Trabajo art. 130, 15 días hábiles). Pendiente en cola: finiquito-liquidacion-mexico (no se pudo confirmar el texto oficial completo; se intenta otro día).
+- 2026-12-15: iva-mexico (LIVA art. 1, 16 %), iva-espana (AEAT, Ley 37/1992 arts. 90-91: 21/10/4 %), calculadora-de-propina, calculadora-de-ahorro-meta, calculadora-de-promedio (las tres últimas, matemática pura). Descartada hoy: indemnizacion-guatemala (no se pudo confirmar el texto oficial del art. 82 ni la base salarial; solo fuentes comerciales). Pendiente: finiquito-liquidacion-mexico, iva-colombia, iva-argentina, edad/días entre fechas (requieren campos de fecha, que build.js aún no soporta).
