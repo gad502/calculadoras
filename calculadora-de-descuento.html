@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de descuento (precio final y ahorro)</h1><p>Calcula el precio final con descuento y cuánto ahorras, y el descuento aplicado entre dos precios.</p><label for="precio">Precio original</label><input id="precio" type="number" step="any" value="500"><label for="desc">Descuento (%)</label><input id="desc" type="number" step="any" value="20"><label for="pf">Precio con descuento (para calcular el % aplicado)</label><input id="pf" type="number" step="any" value="400"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>Precio final = precio original × (1 − descuento ÷ 100). El ahorro es la diferencia entre el precio original y el final.</p><p class="aviso"><b>Fuente:</b> Aritmética básica.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => [['Ahorro', v.precio * v.desc / 100, 'n2'], ['Precio final', v.precio * (1 - v.desc / 100), 'n2'], ['Descuento aplicado entre original y precio con descuento (%)', v.precio === 0 ? 0 : (v.precio - v.pf) / v.precio * 100, 'n2']];const IDS=["precio","desc","pf"];const MON="";const LOC="es-ES";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => [['Ahorro', v.precio * v.desc / 100, 'n2'], ['Precio final', v.precio * (1 - v.desc / 100), 'n2'], ['Descuento aplicado entre original y precio con descuento (%)', v.precio === 0 ? 0 : (v.precio - v.pf) / v.precio * 100, 'n2']];const IDS=["precio","desc","pf"];const FEC=[];const MON="";const LOC="es-ES";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

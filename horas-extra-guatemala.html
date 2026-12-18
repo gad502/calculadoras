@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de horas extra Guatemala</h1><p>Calcula el valor de la hora ordinaria y el pago de horas extra diurnas en Guatemala (recargo de 50 %).</p><label for="salario">Salario ordinario mensual</label><input id="salario" type="number" step="any" value="6000"><label for="horas">Horas extra trabajadas</label><input id="horas" type="number" step="any" value="10"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>En Guatemala la hora extra se paga con un recargo de 50 % sobre la hora ordinaria. Aquí se calcula la hora ordinaria como salario mensual ÷ 30 ÷ 8, que es la base más usada para jornada diurna.</p><p class="aviso"><b>Fuente:</b> Código de Trabajo de Guatemala. Para jornada nocturna o mixta el cálculo cambia; consulta al Ministerio de Trabajo.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => { const h = v.salario / 30 / 8; return [['Valor de la hora ordinaria', h, 'm'], ['Valor de la hora extra (+50 %)', h * 1.5, 'm'], ['Total por horas extra', h * 1.5 * v.horas, 'm']]; };const IDS=["salario","horas"];const MON="Q";const LOC="es-GT";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => { const h = v.salario / 30 / 8; return [['Valor de la hora ordinaria', h, 'm'], ['Valor de la hora extra (+50 %)', h * 1.5, 'm'], ['Total por horas extra', h * 1.5 * v.horas, 'm']]; };const IDS=["salario","horas"];const FEC=[];const MON="Q";const LOC="es-GT";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

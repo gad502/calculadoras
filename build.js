@@ -301,10 +301,35 @@ const C = [
     texto: '<p>Todo trabajador con contrato de trabajo en Colombia tiene derecho a quince días hábiles consecutivos de descanso remunerado por cada año de servicios, según el artículo 186 del Código Sustantivo del Trabajo. Los días hábiles son los de la semana laboral de la empresa, de modo que los domingos y festivos no se cuentan como días de vacaciones. Si el contrato termina antes de cumplir el año, el trabajador recibe en dinero la parte proporcional al tiempo trabajado.</p><p>El valor se calcula con el salario ordinario que el trabajador devenga en el momento de salir a descansar; no se incluye el auxilio de transporte ni las horas extras. Como quince días hábiles equivalen a medio mes de salario por año, la fórmula divide entre 720, el doble del año comercial de 360 días. Por ejemplo, con un salario de $1.000.000 y un año completo, las vacaciones valen $500.000. Compensar las vacaciones en dinero solo se permite en casos limitados, como la mitad del periodo o la terminación del contrato.</p><p><b>Fórmula:</b> pago = salario mensual × días trabajados ÷ 720.</p>',
     fuente: 'Código Sustantivo del Trabajo de Colombia, artículos 186 a 192. Resultado referencial.',
   },
+  // ---- Agregadas 2026-12-18 ----
+  {
+    slug: 'calculadora-de-edad', pais: 'XX', titulo: 'Calculadora de edad exacta (años, meses y días)',
+    desc: 'Calcula tu edad exacta en años, meses y días a partir de tu fecha de nacimiento y una fecha de referencia, y cuántos días has vivido.',
+    campos: [['nac', 'Fecha de nacimiento', '1990-05-15', 'fecha'], ['ref', 'Calcular la edad a la fecha de', '2026-12-18', 'fecha']],
+    fn: v => { const p = s => s.split('-').map(Number); const [y1, m1, d1] = p(v.nac), [y2, m2, d2] = p(v.ref); const tot = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000); if (!(tot >= 0)) return [['La fecha de referencia debe ser posterior al nacimiento', 0, 'e']]; let a = y2 - y1, m = m2 - m1, d = d2 - d1; if (d < 0) { m--; d += new Date(Date.UTC(y2, m2 - 1, 0)).getUTCDate(); } if (m < 0) { a--; m += 12; } return [['Años cumplidos', a, 'e'], ['Meses adicionales', m, 'e'], ['Días adicionales', d, 'e'], ['Total de días vividos', tot, 'e'], ['Total de semanas completas', Math.floor(tot / 7), 'e']]; },
+    texto: '<p>La edad exacta de una persona se mide con el calendario: se cuentan los años completos transcurridos desde la fecha de nacimiento, luego los meses completos que sobran y, por último, los días restantes. Esta calculadora hace esa resta con el calendario gregoriano, el que se usa de manera oficial en todos los países de habla hispana, y por eso respeta los meses de distinta duración y los años bisiestos. Si el día del mes de la fecha de referencia es menor que el del nacimiento, se toma prestado un mes y se suman los días del mes anterior, que es el método habitual en trámites y formularios.</p><p>Además de los años, meses y días, la herramienta muestra el total de días que han pasado entre ambas fechas y las semanas completas. Puedes cambiar la fecha de referencia para averiguar cuántos años tendrás en una fecha futura, qué edad tenía alguien en un evento pasado o si cumples el requisito de edad de un trámite, una jubilación o una inscripción escolar. Recuerda que cada institución puede tener su propia regla para contar la edad en casos especiales, por ejemplo el 29 de febrero; verifica el criterio con quien pide el dato.</p><p><b>Método:</b> años = diferencia de años; si el mes o el día todavía no llegan, se resta uno y se completa con meses y días.</p>',
+    fuente: 'Aritmética del calendario gregoriano (norma ISO 8601 para fechas). Para trámites oficiales confirma el criterio de la institución.',
+  },
+  {
+    slug: 'calculadora-de-dias-entre-fechas', pais: 'XX', titulo: 'Calculadora de días entre dos fechas',
+    desc: 'Calcula cuántos días, semanas y meses hay entre dos fechas, con la opción de contar o no el día inicial.',
+    campos: [['ini', 'Fecha inicial', '2026-01-01', 'fecha'], ['fin', 'Fecha final', '2026-12-31', 'fecha'], ['inc', 'Contar también el día inicial (1 = sí, 0 = no)', 0]],
+    fn: v => { const p = s => s.split('-').map(Number); const [y1, m1, d1] = p(v.ini), [y2, m2, d2] = p(v.fin); const dif = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000); const t = Math.abs(dif) + (v.inc == 1 ? 1 : 0); return [['Días entre las dos fechas' + (v.inc == 1 ? ' (contando el día inicial)' : ''), t, 'e'], ['Semanas completas', Math.floor(t / 7), 'e'], ['Días sobrantes de esas semanas', t % 7, 'e'], ['Aproximado en meses (días ÷ 30,44)', t / 30.44, 'n2'], ['Orden de las fechas (1 = normal, -1 = la final es anterior)', dif < 0 ? -1 : 1, 'e']]; },
+    texto: '<p>Saber cuántos días hay entre dos fechas sirve para muchas situaciones cotidianas: contar los días que faltan para un viaje, medir el plazo de un contrato, calcular los días de mora de un pago o el tiempo transcurrido en un proyecto. La herramienta resta las dos fechas completas del calendario, así que incluye automáticamente los años bisiestos y los meses de 28, 29, 30 o 31 días, algo que es fácil de equivocar al contar a mano.</p><p>Por defecto cuenta los días transcurridos, es decir, la diferencia simple: del 1 al 2 de enero hay un día. Si tu trámite o contrato establece que se cuentan ambos extremos, activa la opción de contar el día inicial y el resultado aumentará en uno. Si colocas la fecha final antes de la inicial, el resultado se muestra igualmente como cantidad positiva y se indica el orden invertido. El resultado en meses es solo aproximado, pues se calcula con el mes promedio de 30,44 días. Esta calculadora cuenta días naturales; no descuenta sábados, domingos ni feriados, que cambian según el país y la empresa.</p><p><b>Fórmula:</b> días = fecha final − fecha inicial (en días naturales), más 1 si se cuenta el día inicial.</p>',
+    fuente: 'Aritmética del calendario gregoriano (norma ISO 8601). Para plazos legales revisa cómo la ley aplicable cuenta los días.',
+  },
+  {
+    slug: 'porcentaje-a-fraccion', pais: 'XX', titulo: 'Conversor de porcentaje a fracción y decimal',
+    desc: 'Convierte un porcentaje en fracción simplificada y en número decimal, por ejemplo 12,5 % = 1/8 = 0,125.',
+    campos: [['pct', 'Porcentaje (%), hasta 4 decimales', 12.5]],
+    fn: v => { const g = (a, b) => b ? g(b, a % b) : a; const num = Math.round(Math.abs(v.pct) * 10000), den = 1000000; const d = g(num, den) || 1; const n = num / d, dd = den / d; return [['Fracción simplificada', (v.pct < 0 ? '-' : '') + (num === 0 ? '0' : n + '/' + dd), 't'], ['Numerador', n, 'e'], ['Denominador', dd, 'e'], ['Número decimal', String(v.pct / 100), 't']]; },
+    texto: '<p>Un porcentaje es una fracción cuyo denominador es 100: decir 25 % significa 25 de cada 100, es decir, 25/100. Para convertirlo en una fracción útil hay que simplificarla dividiendo numerador y denominador entre su máximo común divisor, lo que da 1/4. Esta calculadora hace ese procedimiento automáticamente, incluso cuando el porcentaje trae decimales: 12,5 % se escribe primero como 125/1000 y luego se reduce a 1/8.</p><p>Además de la fracción, muestra el número decimal equivalente, que se obtiene dividiendo el porcentaje entre 100. Así, 12,5 % es 0,125, y 75 % es 0,75. Esta conversión es útil en matemáticas escolares, en recetas, en descuentos o al interpretar encuestas, donde a veces resulta más claro decir tres cuartas partes que 75 %. Algunos porcentajes, como 33,33 %, dan fracciones grandes porque en realidad son aproximaciones de 1/3; en ese caso la fracción mostrada es exacta para el valor escrito, no para el tercio exacto. Los porcentajes negativos se convierten con signo negativo.</p><p><b>Pasos:</b> porcentaje ÷ 100 = fracción; dividir numerador y denominador entre su máximo común divisor.</p>',
+    fuente: 'Aritmética básica: definición de porcentaje y simplificación de fracciones con el máximo común divisor.',
+  },
 ];
 
 const fmtJS = `
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 `;
 
@@ -328,13 +353,13 @@ fs.mkdirSync(OUT, { recursive: true });
 const urls = [];
 for (const c of C) {
   const pp = P[c.pais];
-  const form = c.campos.map(([id, lab, def]) => `<label for="${id}">${lab}</label><input id="${id}" type="number" step="any" value="${def}">`).join('');
+  const form = c.campos.map(([id, lab, def, tipo]) => `<label for="${id}">${lab}</label><input id="${id}" type="${tipo === 'fecha' ? 'date' : 'number'}" ${tipo === 'fecha' ? '' : 'step="any" '}value="${def}">`).join('');
   const body = `<div class="card"><h1>${c.titulo}</h1><p>${c.desc}</p>${form}<button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card">${c.texto}<p class="aviso"><b>Fuente:</b> ${c.fuente}</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>${fmtJS}
-const FN=${c.fn.toString()};const IDS=${JSON.stringify(c.campos.map(x => x[0]))};const MON=${JSON.stringify(pp.m)};const LOC=${JSON.stringify(pp.loc)};
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=${c.fn.toString()};const IDS=${JSON.stringify(c.campos.map(x => x[0]))};const FEC=${JSON.stringify(c.campos.filter(x => x[3] === 'fecha').map(x => x[0]))};const MON=${JSON.stringify(pp.m)};const LOC=${JSON.stringify(pp.loc)};
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script>`;
   fs.writeFileSync(path.join(OUT, c.slug + '.html'), page(c.titulo, c.desc, body, c.slug + '.html'));
   urls.push(c.slug + '.html');
@@ -377,6 +402,10 @@ const checks = [
   ['cesantías CO 1,000,000 360 d -> 1,000,000; 180 d -> 500,000 e intereses 30,000', ok(t('cesantias-colombia', { sal: 1000000, aux: 0, dias: 360 })[1][1], 1000000) && ok(t('cesantias-colombia', { sal: 1000000, aux: 0, dias: 180 })[1][1], 500000) && ok(t('cesantias-colombia', { sal: 1000000, aux: 0, dias: 180 })[2][1], 30000)],
   ['prima servicios CO 1,000,000 180 d -> 500,000', ok(t('prima-servicios-colombia', { sal: 1000000, aux: 0, dias: 180 })[1][1], 500000)],
   ['vacaciones CO 1,000,000 360 d -> 500,000 y 15 días', ok(t('vacaciones-colombia', { sal: 1000000, dias: 360 })[1][1], 500000) && ok(t('vacaciones-colombia', { sal: 1000000, dias: 360 })[0][1], 15)],
+  ['edad 1990-05-15 a 2026-05-15 -> 36 a 0 m 0 d; a 2026-12-18 -> 36 a 7 m 3 d', (() => { const a = t('calculadora-de-edad', { nac: '1990-05-15', ref: '2026-05-15' }), b = t('calculadora-de-edad', { nac: '1990-05-15', ref: '2026-12-18' }); return a[0][1] === 36 && a[1][1] === 0 && a[2][1] === 0 && b[0][1] === 36 && b[1][1] === 7 && b[2][1] === 3; })()],
+  ['edad 2000-02-29 a 2001-02-28 -> 0 a 11 m 30 d; 2000-01-01 a 2000-12-31 -> 365 días', (() => { const a = t('calculadora-de-edad', { nac: '2000-02-29', ref: '2001-02-28' }), b = t('calculadora-de-edad', { nac: '2000-01-01', ref: '2000-12-31' }); return a[0][1] === 0 && a[1][1] === 11 && a[2][1] === 30 && b[3][1] === 365; })()],
+  ['días 2024-02-28 a 2024-03-01 -> 2 (bisiesto); 2026-01-01 a 2026-12-31 -> 364; contando inicio 365', t('calculadora-de-dias-entre-fechas', { ini: '2024-02-28', fin: '2024-03-01', inc: 0 })[0][1] === 2 && t('calculadora-de-dias-entre-fechas', { ini: '2026-01-01', fin: '2026-12-31', inc: 0 })[0][1] === 364 && t('calculadora-de-dias-entre-fechas', { ini: '2026-01-01', fin: '2026-12-31', inc: 1 })[0][1] === 365],
+  ['porcentaje a fracción: 25 -> 1/4; 12.5 -> 1/8; 0.5 -> 1/200; 75 -> 3/4', t('porcentaje-a-fraccion', { pct: 25 })[0][1] === '1/4' && t('porcentaje-a-fraccion', { pct: 12.5 })[0][1] === '1/8' && t('porcentaje-a-fraccion', { pct: 0.5 })[0][1] === '1/200' && t('porcentaje-a-fraccion', { pct: 75 })[0][1] === '3/4'],
 ];
 checks.forEach(([n, r]) => console.log((r ? 'OK   ' : 'FALLA'), n));
 console.log('Páginas generadas:', C.length + 1, '->', OUT);

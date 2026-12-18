@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de cuota IGSS Guatemala (laboral y patronal)</h1><p>Calcula la cuota del IGSS del trabajador (4.83 %) y del patrono (12.67 %, con IRTRA e INTECAP) sobre un salario.</p><label for="salario">Salario mensual sujeto a cuota</label><input id="salario" type="number" step="any" value="4002.28"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>El trabajador aporta 4.83 % de su salario al IGSS. El patrono aporta 12.67 %, que se reparte en 10.67 % para el IGSS, 1 % para el IRTRA y 1 % para el INTECAP.</p><p class="aviso"><b>Fuente:</b> Instituto Guatemalteco de Seguridad Social (IGSS) y normativa de cuotas vigente. Verifica las tasas actuales con el IGSS.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => [['Cuota laboral (trabajador) 4.83 %', v.salario * 0.0483, 'm'], ['Salario después de IGSS', v.salario * (1 - 0.0483), 'm'], ['Cuota patronal total 12.67 %', v.salario * 0.1267, 'm'], ['  de ella: IGSS patronal 10.67 %', v.salario * 0.1067, 'm'], ['  de ella: IRTRA 1 % + INTECAP 1 %', v.salario * 0.02, 'm']];const IDS=["salario"];const MON="Q";const LOC="es-GT";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => [['Cuota laboral (trabajador) 4.83 %', v.salario * 0.0483, 'm'], ['Salario después de IGSS', v.salario * (1 - 0.0483), 'm'], ['Cuota patronal total 12.67 %', v.salario * 0.1267, 'm'], ['  de ella: IGSS patronal 10.67 %', v.salario * 0.1067, 'm'], ['  de ella: IRTRA 1 % + INTECAP 1 %', v.salario * 0.02, 'm']];const IDS=["salario"];const FEC=[];const MON="Q";const LOC="es-GT";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

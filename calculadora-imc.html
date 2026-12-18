@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de IMC (índice de masa corporal)</h1><p>Calcula tu índice de masa corporal con peso en kilos y estatura en centímetros.</p><label for="kg">Peso (kg)</label><input id="kg" type="number" step="any" value="70"><label for="cm">Estatura (cm)</label><input id="cm" type="number" step="any" value="170"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>IMC = peso (kg) ÷ estatura (m)². Rangos de la OMS: menos de 18.5 bajo peso; 18.5 a 24.9 normal; 25 a 29.9 sobrepeso; 30 o más obesidad. El IMC es una referencia, no un diagnóstico; consulta a un profesional de la salud.</p><p class="aviso"><b>Fuente:</b> Organización Mundial de la Salud (clasificación del IMC para adultos).</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => { const m = v.cm / 100; const imc = m === 0 ? 0 : v.kg / (m * m); const cat = imc < 18.5 ? 1 : imc < 25 ? 2 : imc < 30 ? 3 : 4; return [['IMC', imc, 'n2'], ['Categoría OMS (1 bajo peso, 2 normal, 3 sobrepeso, 4 obesidad)', cat, 'n']]; };const IDS=["kg","cm"];const MON="";const LOC="es-ES";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => { const m = v.cm / 100; const imc = m === 0 ? 0 : v.kg / (m * m); const cat = imc < 18.5 ? 1 : imc < 25 ? 2 : imc < 30 ? 3 : 4; return [['IMC', imc, 'n2'], ['Categoría OMS (1 bajo peso, 2 normal, 3 sobrepeso, 4 obesidad)', cat, 'n']]; };const IDS=["kg","cm"];const FEC=[];const MON="";const LOC="es-ES";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

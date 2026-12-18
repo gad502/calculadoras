@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de margen de ganancia y markup</h1><p>Calcula margen de ganancia, markup y precio de venta a partir del costo, para tu negocio o tienda en línea.</p><label for="costo">Costo del producto (con envío)</label><input id="costo" type="number" step="any" value="100"><label for="precio">Precio de venta</label><input id="precio" type="number" step="any" value="150"><label for="mm">Margen deseado (%) para calcular el precio</label><input id="mm" type="number" step="any" value="30"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>Margen = (precio − costo) ÷ precio. Markup = (precio − costo) ÷ costo. Para un margen deseado, precio = costo ÷ (1 − margen). No olvides sumar comisiones, envíos e impuestos al costo.</p><p class="aviso"><b>Fuente:</b> Fórmulas comerciales estándar.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => [['Ganancia por unidad', v.precio - v.costo, 'n2'], ['Margen sobre el precio (%)', v.precio === 0 ? 0 : (v.precio - v.costo) / v.precio * 100, 'n2'], ['Markup sobre el costo (%)', v.costo === 0 ? 0 : (v.precio - v.costo) / v.costo * 100, 'n2'], ['Precio para lograr el margen deseado', v.mm >= 100 ? 0 : v.costo / (1 - v.mm / 100), 'n2']];const IDS=["costo","precio","mm"];const MON="";const LOC="es-ES";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => [['Ganancia por unidad', v.precio - v.costo, 'n2'], ['Margen sobre el precio (%)', v.precio === 0 ? 0 : (v.precio - v.costo) / v.precio * 100, 'n2'], ['Markup sobre el costo (%)', v.costo === 0 ? 0 : (v.precio - v.costo) / v.costo * 100, 'n2'], ['Precio para lograr el margen deseado', v.mm >= 100 ? 0 : v.costo / (1 - v.mm / 100), 'n2']];const IDS=["costo","precio","mm"];const FEC=[];const MON="";const LOC="es-ES";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

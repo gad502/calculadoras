@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de hipoteca España (cuota mensual)</h1><p>Calcula la cuota mensual de una hipoteca en España con el sistema francés, e intereses totales.</p><label for="capital">Capital a financiar (€)</label><input id="capital" type="number" step="any" value="200000"><label for="tae">Interés anual nominal (%)</label><input id="tae" type="number" step="any" value="3"><label for="anios">Plazo (años)</label><input id="anios" type="number" step="any" value="25"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>Esta calculadora usa el sistema de amortización francés (cuota constante). No incluye comisiones, seguros ni gastos de notaría. Para una hipoteca variable, la cuota cambiará con el índice.</p><p><b>Fórmula:</b> cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>), con i el interés mensual y n el número de cuotas.</p><p class="aviso"><b>Fuente:</b> Fórmula estándar de amortización (sistema francés).</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => { const i = v.tae / 100 / 12, n = v.anios * 12; const c = i === 0 ? v.capital / n : v.capital * i / (1 - Math.pow(1 + i, -n)); return [['Cuota mensual', c, 'm'], ['Total a pagar', c * n, 'm'], ['Intereses totales', c * n - v.capital, 'm']]; };const IDS=["capital","tae","anios"];const MON="€";const LOC="es-ES";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => { const i = v.tae / 100 / 12, n = v.anios * 12; const c = i === 0 ? v.capital / n : v.capital * i / (1 - Math.pow(1 + i, -n)); return [['Cuota mensual', c, 'm'], ['Total a pagar', c * n, 'm'], ['Intereses totales', c * n - v.capital, 'm']]; };const IDS=["capital","tae","anios"];const FEC=[];const MON="€";const LOC="es-ES";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

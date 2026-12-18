@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de aguinaldo Guatemala 2026</h1><p>Calcula tu aguinaldo en Guatemala: un mes de salario, proporcional a los días trabajados.</p><label for="salario">Salario ordinario mensual promedio (últimos 12 meses)</label><input id="salario" type="number" step="any" value="4002.28"><label for="dias">Días laborados del 1 de diciembre al 30 de noviembre (máx. 365)</label><input id="dias" type="number" step="any" value="365"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>El aguinaldo en Guatemala equivale a un mes de salario por un año completo trabajado, calculado sobre el promedio de lo ganado en los últimos 12 meses. Si no completaste el año, se paga en proporción a los días laborados entre el 1 de diciembre del año anterior y el 30 de noviembre.</p><p><b>Fórmula:</b> aguinaldo = salario promedio × días laborados ÷ 365.</p><p class="aviso"><b>Fuente:</b> Decreto 76-78 del Congreso de la República de Guatemala (Ley Reguladora del Aguinaldo).</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => { const a = v.salario * Math.min(v.dias, 365) / 365; return [['Aguinaldo a recibir', a, 'm'], ['Equivale a meses de salario', Math.min(v.dias, 365) / 365, 'n']]; };const IDS=["salario","dias"];const MON="Q";const LOC="es-GT";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => { const a = v.salario * Math.min(v.dias, 365) / 365; return [['Aguinaldo a recibir', a, 'm'], ['Equivale a meses de salario', Math.min(v.dias, 365) / 365, 'n']]; };const IDS=["salario","dias"];const FEC=[];const MON="Q";const LOC="es-GT";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de IVA Guatemala 12 %</h1><p>Suma o desglosa el IVA de 12 % en Guatemala: de precio sin IVA a precio final y al revés.</p><label for="monto">Monto</label><input id="monto" type="number" step="any" value="1000"><label for="modo">Qué es el monto (1 = precio SIN IVA, 2 = precio CON IVA)</label><input id="modo" type="number" step="any" value="1"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>El IVA en Guatemala es de 12 %. Para sumar IVA se multiplica por 1.12. Para sacar el IVA de un precio que ya lo incluye, se divide entre 1.12.</p><p class="aviso"><b>Fuente:</b> Ley del Impuesto al Valor Agregado, Decreto 27-92 (Guatemala).</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => v.modo == 2 ? [['Base sin IVA', v.monto / 1.12, 'm'], ['IVA (12 %)', v.monto - v.monto / 1.12, 'm'], ['Total con IVA', v.monto, 'm']] : [['Base sin IVA', v.monto, 'm'], ['IVA (12 %)', v.monto * 0.12, 'm'], ['Total con IVA', v.monto * 1.12, 'm']];const IDS=["monto","modo"];const MON="Q";const LOC="es-GT";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => v.modo == 2 ? [['Base sin IVA', v.monto / 1.12, 'm'], ['IVA (12 %)', v.monto - v.monto / 1.12, 'm'], ['Total con IVA', v.monto, 'm']] : [['Base sin IVA', v.monto, 'm'], ['IVA (12 %)', v.monto * 0.12, 'm'], ['Total con IVA', v.monto * 1.12, 'm']];const IDS=["monto","modo"];const FEC=[];const MON="Q";const LOC="es-GT";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

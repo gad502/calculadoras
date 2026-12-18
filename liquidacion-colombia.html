@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de prestaciones sociales Colombia (cesantías, intereses, prima, vacaciones)</h1><p>Calcula cesantías, intereses sobre cesantías, prima de servicios y vacaciones en Colombia.</p><label for="sal">Salario mensual</label><input id="sal" type="number" step="any" value="1750905"><label for="aux">Auxilio de transporte (0 si no aplica; 2026: 249095)</label><input id="aux" type="number" step="any" value="249095"><label for="dias">Días trabajados en el período</label><input id="dias" type="number" step="any" value="360"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>Fórmulas: cesantías = (salario + auxilio de transporte) × días ÷ 360; intereses = cesantías × días × 12 % ÷ 360; prima = (salario + auxilio) × días ÷ 360; vacaciones = salario × días ÷ 720. El salario mínimo 2026 es $1.750.905 y el auxilio de transporte $249.095.</p><p class="aviso"><b>Fuente:</b> Código Sustantivo del Trabajo (Colombia); salario mínimo y auxilio 2026 según decreto del Gobierno.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => { const base = v.sal + v.aux; const ces = base * v.dias / 360; return [['Cesantías', ces, 'm'], ['Intereses sobre cesantías (12 % anual)', ces * v.dias * 0.12 / 360, 'm'], ['Prima de servicios', base * v.dias / 360, 'm'], ['Vacaciones (solo salario)', v.sal * v.dias / 720, 'm']]; };const IDS=["sal","aux","dias"];const MON="$";const LOC="es-CO";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => { const base = v.sal + v.aux; const ces = base * v.dias / 360; return [['Cesantías', ces, 'm'], ['Intereses sobre cesantías (12 % anual)', ces * v.dias * 0.12 / 360, 'm'], ['Prima de servicios', base * v.dias / 360, 'm'], ['Vacaciones (solo salario)', v.sal * v.dias / 720, 'm']]; };const IDS=["sal","aux","dias"];const FEC=[];const MON="$";const LOC="es-CO";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

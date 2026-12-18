@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de préstamo (cuota mensual e intereses)</h1><p>Calcula la cuota mensual, el total y los intereses de cualquier préstamo con cuota fija.</p><label for="capital">Monto del préstamo</label><input id="capital" type="number" step="any" value="50000"><label for="tae">Interés anual nominal (%)</label><input id="tae" type="number" step="any" value="12"><label for="meses">Plazo en meses</label><input id="meses" type="number" step="any" value="24"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>Calcula una cuota fija mensual (sistema francés). No incluye comisiones ni seguros. Ejemplo: 50,000 al 12 % anual a 24 meses da una cuota de 2,353.67.</p><p class="aviso"><b>Fuente:</b> Fórmula estándar de amortización (sistema francés).</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => { const i = v.tae / 100 / 12, n = v.meses; const c = i === 0 ? v.capital / n : v.capital * i / (1 - Math.pow(1 + i, -n)); return [['Cuota mensual', c, 'n2'], ['Total a pagar', c * n, 'n2'], ['Intereses totales', c * n - v.capital, 'n2']]; };const IDS=["capital","tae","meses"];const MON="";const LOC="es-ES";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => { const i = v.tae / 100 / 12, n = v.meses; const c = i === 0 ? v.capital / n : v.capital * i / (1 - Math.pow(1 + i, -n)); return [['Cuota mensual', c, 'n2'], ['Total a pagar', c * n, 'n2'], ['Intereses totales', c * n - v.capital, 'n2']]; };const IDS=["capital","tae","meses"];const FEC=[];const MON="";const LOC="es-ES";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

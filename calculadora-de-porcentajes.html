@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de porcentajes</h1><p>Calcula el porcentaje de una cantidad, qué porcentaje es un número de otro y la variación porcentual.</p><label for="a">Número A</label><input id="a" type="number" step="any" value="200"><label for="b">Número B</label><input id="b" type="number" step="any" value="50"><label for="p">Porcentaje (%)</label><input id="p" type="number" step="any" value="15"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>Fórmulas: porcentaje de una cantidad = cantidad × % ÷ 100; qué porcentaje es B de A = B ÷ A × 100; variación porcentual = (B − A) ÷ A × 100.</p><p class="aviso"><b>Fuente:</b> Aritmética básica.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => [['El ' + v.p + ' % de A es', v.a * v.p / 100, 'n2'], ['B es qué % de A', v.a === 0 ? 0 : v.b / v.a * 100, 'n2'], ['Variación de A a B (%)', v.a === 0 ? 0 : (v.b - v.a) / v.a * 100, 'n2'], ['A aumentado en ' + v.p + ' %', v.a * (1 + v.p / 100), 'n2'], ['A disminuido en ' + v.p + ' %', v.a * (1 - v.p / 100), 'n2']];const IDS=["a","b","p"];const MON="";const LOC="es-ES";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => [['El ' + v.p + ' % de A es', v.a * v.p / 100, 'n2'], ['B es qué % de A', v.a === 0 ? 0 : v.b / v.a * 100, 'n2'], ['Variación de A a B (%)', v.a === 0 ? 0 : (v.b - v.a) / v.a * 100, 'n2'], ['A aumentado en ' + v.p + ' %', v.a * (1 + v.p / 100), 'n2'], ['A disminuido en ' + v.p + ' %', v.a * (1 - v.p / 100), 'n2']];const IDS=["a","b","p"];const FEC=[];const MON="";const LOC="es-ES";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>

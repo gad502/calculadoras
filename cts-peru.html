@@ -9,11 +9,11 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 <header><a href="index.html">Calculadoras en español</a></header><main><div class="card"><h1>Calculadora de CTS Perú</h1><p>Calcula tu CTS semestral en Perú a partir de tu remuneración y la sexta parte de la gratificación.</p><label for="rem">Remuneración mensual</label><input id="rem" type="number" step="any" value="2500"><label for="meses">Meses completos del semestre (máx. 6)</label><input id="meses" type="number" step="any" value="6"><button onclick="calc()">Calcular</button><div class="res" id="res"></div></div>
 <div class="card"><p>La Compensación por Tiempo de Servicios (CTS) se deposita en mayo y noviembre. Se calcula con la remuneración mensual más un sexto de la gratificación, dividido entre 12 y multiplicado por los meses completos del semestre.</p><p class="aviso"><b>Fuente:</b> Texto Único Ordenado del D. Leg. 650 (Perú). Resultado referencial; los días sueltos se calculan por 1/30 de mes.</p><p class="aviso"><a href="index.html">Ver todas las calculadoras</a></p></div>
 <script>
-function fmt(x,t,loc){ if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
+function fmt(x,t,loc){ if(t==='t') return String(x); if(t==='e') return String(Math.round(x)); if(t==='n') return (Math.round(x*100)/100).toLocaleString(loc,{maximumFractionDigits:2});
   return x.toLocaleString(loc,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
-const FN=v => { const m = Math.min(v.meses, 6); const comp = v.rem + v.rem / 6; return [['Remuneración computable (rem + 1/6 gratif.)', comp, 'm'], ['CTS del período', comp / 12 * m, 'm']]; };const IDS=["rem","meses"];const MON="S/";const LOC="es-PE";
-function calc(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value)||0);
-document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='n'?'n':'m',LOC)+'</b></div>').join('');}
+const FN=v => { const m = Math.min(v.meses, 6); const comp = v.rem + v.rem / 6; return [['Remuneración computable (rem + 1/6 gratif.)', comp, 'm'], ['CTS del período', comp / 12 * m, 'm']]; };const IDS=["rem","meses"];const FEC=[];const MON="S/";const LOC="es-PE";
+function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
+document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
 <footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>
