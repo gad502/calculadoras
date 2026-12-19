@@ -12,6 +12,9 @@ const P = {
   ES: { n: 'España', m: '€', loc: 'es-ES' },
   AR: { n: 'Argentina', m: '$', loc: 'es-AR' },
   CO: { n: 'Colombia', m: '$', loc: 'es-CO' },
+  CL: { n: 'Chile', m: '$', loc: 'es-CL' },
+  PA: { n: 'Panamá', m: 'B/.', loc: 'es-PA' },
+  UY: { n: 'Uruguay', m: '$', loc: 'es-UY' },
   XX: { n: 'Todos los países', m: '', loc: 'es-ES' },
 };
 
@@ -326,6 +329,31 @@ const C = [
     texto: '<p>Un porcentaje es una fracción cuyo denominador es 100: decir 25 % significa 25 de cada 100, es decir, 25/100. Para convertirlo en una fracción útil hay que simplificarla dividiendo numerador y denominador entre su máximo común divisor, lo que da 1/4. Esta calculadora hace ese procedimiento automáticamente, incluso cuando el porcentaje trae decimales: 12,5 % se escribe primero como 125/1000 y luego se reduce a 1/8.</p><p>Además de la fracción, muestra el número decimal equivalente, que se obtiene dividiendo el porcentaje entre 100. Así, 12,5 % es 0,125, y 75 % es 0,75. Esta conversión es útil en matemáticas escolares, en recetas, en descuentos o al interpretar encuestas, donde a veces resulta más claro decir tres cuartas partes que 75 %. Algunos porcentajes, como 33,33 %, dan fracciones grandes porque en realidad son aproximaciones de 1/3; en ese caso la fracción mostrada es exacta para el valor escrito, no para el tercio exacto. Los porcentajes negativos se convierten con signo negativo.</p><p><b>Pasos:</b> porcentaje ÷ 100 = fracción; dividir numerador y denominador entre su máximo común divisor.</p>',
     fuente: 'Aritmética básica: definición de porcentaje y simplificación de fracciones con el máximo común divisor.',
   },
+  // ---- Agregadas 2026-12-19 ----
+  {
+    slug: 'iva-chile', pais: 'CL', titulo: 'Calculadora de IVA Chile 19 %',
+    desc: 'Calcula el IVA de 19 % en Chile: agrega el impuesto a un precio neto o separa el IVA de un precio final que ya lo incluye.',
+    campos: [['monto', 'Monto', 100000], ['modo', 'Qué es el monto (1 = precio NETO sin IVA, 2 = precio FINAL con IVA)', 1]],
+    fn: v => v.modo == 2 ? [['Neto sin IVA', v.monto / 1.19, 'm'], ['IVA (19 %)', v.monto - v.monto / 1.19, 'm'], ['Total con IVA', v.monto, 'm']] : [['Neto sin IVA', v.monto, 'm'], ['IVA (19 %)', v.monto * 0.19, 'm'], ['Total con IVA', v.monto * 1.19, 'm']],
+    texto: '<p>En Chile el Impuesto al Valor Agregado se regula en el Decreto Ley 825 de 1974, la Ley sobre Impuesto a las Ventas y Servicios. Su artículo 14 establece que los contribuyentes pagan el impuesto con una tasa de 19 % sobre la base imponible. Esa tasa rige desde octubre de 2003 y se aplica a la venta de bienes y a la prestación de servicios gravados, salvo las operaciones exentas o no afectas que la propia ley enumera.</p><p>Cuando conoces el precio neto, el IVA es el neto multiplicado por 0,19 y el total es el neto por 1,19. En el comercio chileno es habitual ver precios finales con IVA incluido; para recuperar el neto no sirve restar 19 % del total, porque el porcentaje se calcula sobre el neto y no sobre el precio final: hay que dividir entre 1,19. Un precio final de $119.000 equivale a $100.000 netos más $19.000 de IVA. La calculadora aplica solo la tasa general y no considera impuestos adicionales a ciertos productos, como alcoholes o bebidas azucaradas, ni exenciones.</p><p><b>Fórmulas:</b> total = neto × 1,19; neto = total ÷ 1,19; IVA = total − neto.</p>',
+    fuente: 'Decreto Ley 825 de 1974 (Chile), artículo 14, tasa de 19 %; Servicio de Impuestos Internos (SII).',
+  },
+  {
+    slug: 'itbms-panama', pais: 'PA', titulo: 'Calculadora de ITBMS Panamá 7 %',
+    desc: 'Calcula el ITBMS de 7 % en Panamá: suma el impuesto a un precio sin ITBMS o sepáralo de un precio que ya lo incluye.',
+    campos: [['monto', 'Monto', 100], ['modo', 'Qué es el monto (1 = precio SIN ITBMS, 2 = precio CON ITBMS)', 1]],
+    fn: v => v.modo == 2 ? [['Base sin ITBMS', v.monto / 1.07, 'm'], ['ITBMS (7 %)', v.monto - v.monto / 1.07, 'm'], ['Total con ITBMS', v.monto, 'm']] : [['Base sin ITBMS', v.monto, 'm'], ['ITBMS (7 %)', v.monto * 0.07, 'm'], ['Total con ITBMS', v.monto * 1.07, 'm']],
+    texto: '<p>En Panamá el equivalente del IVA es el Impuesto de Transferencia de Bienes Corporales Muebles y la Prestación de Servicios, conocido como ITBMS, regulado en el artículo 1057-V del Código Fiscal. La Dirección General de Ingresos (DGI) indica que la tarifa general es de 7 % desde el 1 de julio de 2010, según la Ley 8 de 2010. Existen tarifas distintas para algunos rubros, como bebidas alcohólicas, hospedaje o tabaco, y operaciones exentas, por lo que esta calculadora cubre únicamente la tarifa general.</p><p>Si el precio no incluye el impuesto, el ITBMS se obtiene multiplicando la base por 0,07 y el total por 1,07. Si ya lo incluye, para encontrar la base no basta restar el 7 % del total: se divide entre 1,07. Así, un total de B/. 107,00 corresponde a B/. 100,00 de base y B/. 7,00 de impuesto. Recuerda que los prestadores de servicios con ingresos brutos anuales por debajo del umbral legal no son contribuyentes, y que el cálculo para importaciones parte del valor CIF más los gravámenes aduaneros.</p><p><b>Fórmulas:</b> total = base × 1,07; base = total ÷ 1,07; ITBMS = total − base.</p>',
+    fuente: 'Código Fiscal de Panamá, artículo 1057-V (tarifa de 7 % desde el 1 de julio de 2010, Ley 8 de 2010); Dirección General de Ingresos (DGI), MEF.',
+  },
+  {
+    slug: 'iva-uruguay', pais: 'UY', titulo: 'Calculadora de IVA Uruguay (22 % y 10 %)',
+    desc: 'Calcula el IVA en Uruguay con la tasa básica de 22 % o la tasa mínima de 10 %, sumándolo a un precio o desglosándolo de uno que ya lo incluye.',
+    campos: [['monto', 'Monto', 1000], ['tasa', 'Tasa de IVA (22 = básica, 10 = mínima)', 22], ['modo', 'Qué es el monto (1 = precio SIN IVA, 2 = precio CON IVA)', 1]],
+    fn: v => { const r = v.tasa / 100; const base = v.modo == 2 ? v.monto / (1 + r) : v.monto; return [['Base sin IVA', base, 'm'], ['IVA (' + v.tasa + ' %)', base * r, 'm'], ['Total con IVA', base * (1 + r), 'm']]; },
+    texto: '<p>En Uruguay el Impuesto al Valor Agregado es administrado por la Dirección General Impositiva (DGI). Según la DGI, la tasa básica es de 22 % y se aplica a la mayoría de los bienes y servicios gravados; una tasa mínima de 10 % rige para un grupo definido de operaciones, por ejemplo los servicios de salud prestados por profesionales habilitados y los medicamentos de uso humano. Las exportaciones y otras operaciones están exoneradas o no gravadas. Si un bien o servicio no figura en el listado de tasa mínima, corresponde la tasa básica.</p><p>La calculadora te deja escoger entre 22 y 10. Con un precio sin impuesto, el IVA es la base multiplicada por la tasa; con un precio final, la base se obtiene dividiendo entre uno más la tasa (1,22 o 1,10), no restando el porcentaje al total. Por ejemplo, $1.220 con IVA básico equivale a $1.000 de base y $220 de impuesto. No considera beneficios por pago con medios electrónicos ni el régimen de pequeñas empresas: confirma la normativa vigente en la DGI antes de facturar.</p><p><b>Fórmulas:</b> IVA = base × tasa ÷ 100; base = total ÷ (1 + tasa ÷ 100).</p>',
+    fuente: 'Dirección General Impositiva (DGI) de Uruguay: tasa básica 22 % y tasa mínima 10 % del IVA. Verifica en la DGI la tasa aplicable a tu operación.',
+  },
 ];
 
 const fmtJS = `
@@ -406,6 +434,9 @@ const checks = [
   ['edad 2000-02-29 a 2001-02-28 -> 0 a 11 m 30 d; 2000-01-01 a 2000-12-31 -> 365 días', (() => { const a = t('calculadora-de-edad', { nac: '2000-02-29', ref: '2001-02-28' }), b = t('calculadora-de-edad', { nac: '2000-01-01', ref: '2000-12-31' }); return a[0][1] === 0 && a[1][1] === 11 && a[2][1] === 30 && b[3][1] === 365; })()],
   ['días 2024-02-28 a 2024-03-01 -> 2 (bisiesto); 2026-01-01 a 2026-12-31 -> 364; contando inicio 365', t('calculadora-de-dias-entre-fechas', { ini: '2024-02-28', fin: '2024-03-01', inc: 0 })[0][1] === 2 && t('calculadora-de-dias-entre-fechas', { ini: '2026-01-01', fin: '2026-12-31', inc: 0 })[0][1] === 364 && t('calculadora-de-dias-entre-fechas', { ini: '2026-01-01', fin: '2026-12-31', inc: 1 })[0][1] === 365],
   ['porcentaje a fracción: 25 -> 1/4; 12.5 -> 1/8; 0.5 -> 1/200; 75 -> 3/4', t('porcentaje-a-fraccion', { pct: 25 })[0][1] === '1/4' && t('porcentaje-a-fraccion', { pct: 12.5 })[0][1] === '1/8' && t('porcentaje-a-fraccion', { pct: 0.5 })[0][1] === '1/200' && t('porcentaje-a-fraccion', { pct: 75 })[0][1] === '3/4'],
+  ['IVA CL 100000 -> 119000; 119000 con IVA -> neto 100000', ok(t('iva-chile', { monto: 100000, modo: 1 })[2][1], 119000) && ok(t('iva-chile', { monto: 119000, modo: 2 })[0][1], 100000)],
+  ['ITBMS PA 100 -> 107; 107 con ITBMS -> base 100', ok(t('itbms-panama', { monto: 100, modo: 1 })[2][1], 107) && ok(t('itbms-panama', { monto: 107, modo: 2 })[0][1], 100)],
+  ['IVA UY 1000 al 22 % -> 1220; 1100 al 10 % con IVA -> base 1000', ok(t('iva-uruguay', { monto: 1000, tasa: 22, modo: 1 })[2][1], 1220) && ok(t('iva-uruguay', { monto: 1100, tasa: 10, modo: 2 })[0][1], 1000)],
 ];
 checks.forEach(([n, r]) => console.log((r ? 'OK   ' : 'FALLA'), n));
 console.log('Páginas generadas:', C.length + 1, '->', OUT);
