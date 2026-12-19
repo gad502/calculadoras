@@ -16,4 +16,4 @@ const FN=v => { const u = v.renta * 0.10; const pd = v.dtot === 0 ? 0 : u / 2 * 
 function calc(){const v={};IDS.forEach(i=>{const e=document.getElementById(i).value;v[i]=FEC.indexOf(i)>=0?e:(parseFloat(e)||0);});
 document.getElementById('res').innerHTML=FN(v).map(r=>'<div><span>'+r[0]+'</span><b>'+(r[2]==='m'?MON+' ':'')+fmt(r[1],r[2]==='m'||r[2]==='n2'?'m':r[2],LOC)+'</b></div>').join('');}
 calc();</script></main>
-<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>
+<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.<br><a href="acerca-de.html">Acerca de</a> · <a href="privacidad.html">Privacidad</a> · <a href="contacto.html">Contacto</a></footer></body></html>

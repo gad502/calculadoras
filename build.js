@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(__dirname, '..', 'sitio');
+const ADSENSE = process.env.ADSENSE_ID || ''; // ej. ca-pub-1234567890123456 (vacío = sin anuncios)
 const BASE = process.env.SITE_URL || ''; // ej. https://usuario.github.io/calculadoras
 
 const P = {
@@ -372,9 +373,9 @@ button{margin-top:16px;background:#ff7a00;color:#fff;border:0;border-radius:8px;
 function page(title, desc, body, slug) {
   const canon = BASE ? `<link rel="canonical" href="${BASE}/${slug}">` : '';
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${desc}">${canon}<style>${css}</style></head><body>
+<title>${title}</title><meta name="description" content="${desc}">${canon}<style>${css}</style>${ADSENSE ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>` : ''}</head><body>
 <header><a href="index.html">Calculadoras en español</a></header><main>${body}</main>
-<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.</footer></body></html>`;
+<footer>Resultados referenciales; no constituyen asesoría legal ni contable. Verifica siempre con la autoridad de tu país.<br><a href="acerca-de.html">Acerca de</a> · <a href="privacidad.html">Privacidad</a> · <a href="contacto.html">Contacto</a></footer></body></html>`;
 }
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -392,6 +393,18 @@ calc();</script>`;
   fs.writeFileSync(path.join(OUT, c.slug + '.html'), page(c.titulo, c.desc, body, c.slug + '.html'));
   urls.push(c.slug + '.html');
 }
+
+// Páginas informativas (requeridas por programas de publicidad)
+const INFO = [
+  ['acerca-de.html', 'Acerca de este sitio', 'Calculadoras en español: quiénes somos y cómo trabajamos',
+   '<div class="card"><h1>Acerca de este sitio</h1><p>Calculadoras en español es un sitio gratuito con herramientas para calcular aguinaldos, vacaciones, prestaciones laborales, IVA, préstamos y operaciones matemáticas cotidianas para varios países de Latinoamérica y España.</p><p>Cada calculadora explica la fórmula que usa y cita la norma o la autoridad de la que proviene, por ejemplo leyes laborales, códigos fiscales o la administración tributaria de cada país. Solo publicamos fórmulas que podemos confirmar en una fuente oficial o muy reconocida; cuando no podemos confirmarlas, no las publicamos.</p><p>Los resultados son orientativos y no sustituyen la asesoría de un contador, abogado o de la autoridad competente. Las tasas y los montos pueden cambiar: verifica siempre el dato vigente en la fuente indicada en cada página.</p><p>Si encuentras un error o quieres sugerir una calculadora, escríbenos desde la página de <a href="contacto.html">contacto</a>.</p></div>'],
+  ['privacidad.html', 'Política de privacidad', 'Política de privacidad de Calculadoras en español',
+   '<div class="card"><h1>Política de privacidad</h1><p>Esta política explica qué información se trata cuando visitas este sitio.</p><h2>Datos que ingresas en las calculadoras</h2><p>Los montos y fechas que escribes se procesan únicamente en tu navegador. No se envían a nuestros servidores ni se almacenan.</p><h2>Cookies y publicidad</h2><p>Este sitio puede mostrar anuncios de terceros, como Google AdSense. Google y sus socios publicitarios pueden usar cookies para mostrar anuncios basados en tus visitas anteriores a este y otros sitios. Puedes administrar o desactivar la publicidad personalizada en la configuración de anuncios de Google (adssettings.google.com) y conocer más sobre cómo Google usa los datos en policies.google.com/technologies/partner-sites.</p><h2>Estadísticas</h2><p>Podemos usar herramientas de medición de tráfico, como Google Search Console o Google Analytics, que recopilan datos agregados y anónimos sobre las visitas, como país, dispositivo y páginas vistas.</p><h2>Enlaces externos</h2><p>Algunas páginas enlazan a sitios oficiales. No controlamos sus políticas de privacidad.</p><h2>Contacto</h2><p>Para consultas sobre esta política, usa la página de <a href="contacto.html">contacto</a>.</p></div>'],
+  ['contacto.html', 'Contacto', 'Contacto de Calculadoras en español',
+   '<div class="card"><h1>Contacto</h1><p>¿Encontraste un error en una calculadora, una tasa desactualizada o quieres sugerir una nueva? Escríbenos abriendo un mensaje en el <a href="https://github.com/gad502/calculadoras/issues">repositorio público del sitio</a> (pestaña Issues). Revisamos las sugerencias y corregimos los errores confirmados con una fuente oficial.</p><p>Recuerda que no ofrecemos asesoría legal, laboral ni contable personalizada.</p></div>'],
+];
+for (const [file, title, desc, body] of INFO) { fs.writeFileSync(path.join(OUT, file), page(title + ' | Calculadoras en español', desc, body, file)); urls.push(file); }
+if (ADSENSE) fs.writeFileSync(path.join(OUT, 'ads.txt'), `google.com, ${ADSENSE.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 const groups = {};
 for (const c of C) (groups[P[c.pais].n] = groups[P[c.pais].n] || []).push(c);
 const idx = Object.entries(groups).map(([n, l]) => `<div class="card"><h2>${n}</h2><ul class="l">${l.map(c => `<li><a href="${c.slug}.html">${c.titulo}</a></li>`).join('')}</ul></div>`).join('');
