@@ -16,6 +16,10 @@ const P = {
   CL: { n: 'Chile', m: '$', loc: 'es-CL' },
   PA: { n: 'Panamá', m: 'B/.', loc: 'es-PA' },
   UY: { n: 'Uruguay', m: '$', loc: 'es-UY' },
+  SV: { n: 'El Salvador', m: 'US$', loc: 'es-SV' },
+  DO: { n: 'República Dominicana', m: 'RD$', loc: 'es-DO' },
+  BO: { n: 'Bolivia', m: 'Bs', loc: 'es-BO' },
+  EC: { n: 'Ecuador', m: 'US$', loc: 'es-EC' },
   XX: { n: 'Todos los países', m: '', loc: 'es-ES' },
 };
 
@@ -355,6 +359,38 @@ const C = [
     texto: '<p>En Uruguay el Impuesto al Valor Agregado es administrado por la Dirección General Impositiva (DGI). Según la DGI, la tasa básica es de 22 % y se aplica a la mayoría de los bienes y servicios gravados; una tasa mínima de 10 % rige para un grupo definido de operaciones, por ejemplo los servicios de salud prestados por profesionales habilitados y los medicamentos de uso humano. Las exportaciones y otras operaciones están exoneradas o no gravadas. Si un bien o servicio no figura en el listado de tasa mínima, corresponde la tasa básica.</p><p>La calculadora te deja escoger entre 22 y 10. Con un precio sin impuesto, el IVA es la base multiplicada por la tasa; con un precio final, la base se obtiene dividiendo entre uno más la tasa (1,22 o 1,10), no restando el porcentaje al total. Por ejemplo, $1.220 con IVA básico equivale a $1.000 de base y $220 de impuesto. No considera beneficios por pago con medios electrónicos ni el régimen de pequeñas empresas: confirma la normativa vigente en la DGI antes de facturar.</p><p><b>Fórmulas:</b> IVA = base × tasa ÷ 100; base = total ÷ (1 + tasa ÷ 100).</p>',
     fuente: 'Dirección General Impositiva (DGI) de Uruguay: tasa básica 22 % y tasa mínima 10 % del IVA. Verifica en la DGI la tasa aplicable a tu operación.',
   },
+  {
+    slug: 'iva-el-salvador', pais: 'SV', titulo: 'Calculadora de IVA El Salvador 13 %',
+    desc: 'Calcula el IVA de 13 % en El Salvador: suma el impuesto a un precio sin IVA o sepáralo de un precio final que ya lo incluye.',
+    campos: [['monto', 'Monto', 100], ['modo', 'Qué es el monto (1 = precio SIN IVA, 2 = precio CON IVA)', 1]],
+    fn: v => v.modo == 2 ? [['Base sin IVA', v.monto / 1.13, 'm'], ['IVA (13 %)', v.monto - v.monto / 1.13, 'm'], ['Total con IVA', v.monto, 'm']] : [['Base sin IVA', v.monto, 'm'], ['IVA (13 %)', v.monto * 0.13, 'm'], ['Total con IVA', v.monto * 1.13, 'm']],
+    texto: '<p>En El Salvador el Impuesto a la Transferencia de Bienes Muebles y a la Prestación de Servicios, conocido simplemente como IVA, se rige por la ley del mismo nombre, administrada por el Ministerio de Hacienda. El artículo 54 de esa ley establece que la tasa del impuesto es de trece por ciento (13 %) y que se aplica sobre la base imponible de cada operación gravada. Hay operaciones exentas, como ciertas exportaciones o servicios específicos, que esta calculadora no distingue: solo aplica la tasa general.</p><p>Si tienes un precio sin impuesto, el IVA es ese monto por 0,13 y el total es el monto por 1,13. Si el precio ya incluye el impuesto, no basta restar el 13 % del total; la base se obtiene dividiendo entre 1,13, porque el porcentaje se calculó sobre la base y no sobre el total. Por ejemplo, un total de US$ 113,00 corresponde a US$ 100,00 de base y US$ 13,00 de IVA. Recuerda que las reglas de facturación, crédito fiscal y retenciones se confirman siempre con el Ministerio de Hacienda.</p><p><b>Fórmulas:</b> total = base × 1,13; base = total ÷ 1,13; IVA = total − base.</p>',
+    fuente: 'Ley del Impuesto a la Transferencia de Bienes Muebles y a la Prestación de Servicios (El Salvador), artículo 54, tasa de 13 %; Ministerio de Hacienda.',
+  },
+  {
+    slug: 'itbis-republica-dominicana', pais: 'DO', titulo: 'Calculadora de ITBIS República Dominicana 18 %',
+    desc: 'Calcula el ITBIS de 18 % en República Dominicana: agrégalo a un precio sin impuesto o sepáralo de un precio que ya lo incluye.',
+    campos: [['monto', 'Monto', 100], ['modo', 'Qué es el monto (1 = precio SIN ITBIS, 2 = precio CON ITBIS)', 1]],
+    fn: v => v.modo == 2 ? [['Base sin ITBIS', v.monto / 1.18, 'm'], ['ITBIS (18 %)', v.monto - v.monto / 1.18, 'm'], ['Total con ITBIS', v.monto, 'm']] : [['Base sin ITBIS', v.monto, 'm'], ['ITBIS (18 %)', v.monto * 0.18, 'm'], ['Total con ITBIS', v.monto * 1.18, 'm']],
+    texto: '<p>En República Dominicana el impuesto al consumo equivalente al IVA es el ITBIS, Impuesto sobre Transferencia de Bienes Industrializados y Servicios, administrado por la Dirección General de Impuestos Internos (DGII). Según la DGII, a partir de 2016 la tasa general aplicable a las transferencias de bienes gravados y a la prestación de servicios gravados es de 18 %, conforme a los párrafos I y II del artículo 23 de la Ley 253-12. Esa misma ley creó una tasa reducida de 16 % para un grupo limitado de productos, y existen bienes y servicios exentos, que esta calculadora no considera: aplica solo la tasa general de 18 %.</p><p>Con un precio sin impuesto, el ITBIS es el monto por 0,18 y el total es el monto por 1,18. Si el precio ya lo incluye, la base se calcula dividiendo entre 1,18 y no restando 18 % del total. Así, RD$ 1.180,00 con ITBIS equivalen a RD$ 1.000,00 de base más RD$ 180,00 de impuesto. Para facturar con comprobantes fiscales y declarar el impuesto, confirma las normas vigentes directamente en la DGII.</p><p><b>Fórmulas:</b> total = base × 1,18; base = total ÷ 1,18; ITBIS = total − base.</p>',
+    fuente: 'Dirección General de Impuestos Internos (DGII), página del ITBIS: tasa de 18 % desde 2016, Ley 253-12, artículo 23.',
+  },
+  {
+    slug: 'iva-bolivia', pais: 'BO', titulo: 'Calculadora de IVA Bolivia 13 %',
+    desc: 'Calcula el IVA de 13 % en Bolivia: suma el impuesto a un precio sin IVA o separa el IVA de un precio final que ya lo incluye.',
+    campos: [['monto', 'Monto', 100], ['modo', 'Qué es el monto (1 = precio SIN IVA, 2 = precio CON IVA)', 1]],
+    fn: v => v.modo == 2 ? [['Base sin IVA', v.monto / 1.13, 'm'], ['IVA (13 %)', v.monto - v.monto / 1.13, 'm'], ['Total con IVA', v.monto, 'm']] : [['Base sin IVA', v.monto, 'm'], ['IVA (13 %)', v.monto * 0.13, 'm'], ['Total con IVA', v.monto * 1.13, 'm']],
+    texto: '<p>En Bolivia el Impuesto al Valor Agregado está regulado por la Ley 843 de Reforma Tributaria, en su texto ordenado que publica el Servicio de Impuestos Nacionales (SIN). El artículo 15 de esa ley fija una alícuota general única de trece por ciento (13 %) sobre el precio neto de venta de los bienes, de los servicios prestados o de los contratos de obras. La ley también define hechos generadores, exenciones y reglas de crédito fiscal que esta calculadora no abarca: se limita a aplicar la alícuota general.</p><p>Con un precio neto, el IVA se calcula como el monto por 0,13 y el total como el monto por 1,13. Si el precio ya incluye el impuesto, para hallar el neto debes dividir entre 1,13; restar 13 % al total daría un resultado incorrecto. Por ejemplo, Bs 113,00 con IVA son Bs 100,00 netos y Bs 13,00 de impuesto. Antes de emitir facturas o declarar, consulta con el SIN y con tu contador las normas vigentes, porque pueden existir disposiciones reglamentarias adicionales.</p><p><b>Fórmulas:</b> total = neto × 1,13; neto = total ÷ 1,13; IVA = total − neto.</p>',
+    fuente: 'Ley 843 de Reforma Tributaria (Bolivia), texto ordenado publicado por el Servicio de Impuestos Nacionales, artículo 15, alícuota de 13 %.',
+  },
+  {
+    slug: 'iva-ecuador', pais: 'EC', titulo: 'Calculadora de IVA Ecuador 15 %',
+    desc: 'Calcula el IVA de 15 % en Ecuador: suma el impuesto a un precio sin IVA o sepáralo de un precio final que ya lo incluye.',
+    campos: [['monto', 'Monto', 100], ['modo', 'Qué es el monto (1 = precio SIN IVA, 2 = precio CON IVA)', 1]],
+    fn: v => v.modo == 2 ? [['Base sin IVA', v.monto / 1.15, 'm'], ['IVA (15 %)', v.monto - v.monto / 1.15, 'm'], ['Total con IVA', v.monto, 'm']] : [['Base sin IVA', v.monto, 'm'], ['IVA (15 %)', v.monto * 0.15, 'm'], ['Total con IVA', v.monto * 1.15, 'm']],
+    texto: '<p>En Ecuador el Impuesto al Valor Agregado lo administra el Servicio de Rentas Internas (SRI). La tarifa general se fijó en 15 % por decreto ejecutivo desde abril de 2024, y el SRI ha indicado en sus circulares, entre ellas la NAC-DGECCGC25-00000006, que mientras no exista un nuevo decreto que la modifique se mantiene vigente la última tarifa establecida, es decir 15 %. Algunos bienes y servicios tienen tarifa 0 % o están exentos, por ejemplo ciertos alimentos básicos, medicinas y servicios de salud, y esta calculadora no los trata: aplica solo la tarifa general.</p><p>Si el precio no incluye impuesto, el IVA es el monto por 0,15 y el total es el monto por 1,15. Si ya está incluido, la base se obtiene dividiendo entre 1,15, no restando el 15 % del total. Con US$ 115,00 finales, la base es US$ 100,00 y el IVA US$ 15,00. Como la tarifa depende de decretos del Ejecutivo, conviene confirmar la vigente en el sitio del SRI antes de facturar o declarar.</p><p><b>Fórmulas:</b> total = base × 1,15; base = total ÷ 1,15; IVA = total − base.</p>',
+    fuente: 'Servicio de Rentas Internas (SRI) de Ecuador: tarifa general de IVA de 15 % vigente según circular NAC-DGECCGC25-00000006 (diciembre de 2025). Confirma la tarifa vigente en sri.gob.ec.',
+  },
 ];
 
 const fmtJS = `
@@ -450,6 +486,10 @@ const checks = [
   ['IVA CL 100000 -> 119000; 119000 con IVA -> neto 100000', ok(t('iva-chile', { monto: 100000, modo: 1 })[2][1], 119000) && ok(t('iva-chile', { monto: 119000, modo: 2 })[0][1], 100000)],
   ['ITBMS PA 100 -> 107; 107 con ITBMS -> base 100', ok(t('itbms-panama', { monto: 100, modo: 1 })[2][1], 107) && ok(t('itbms-panama', { monto: 107, modo: 2 })[0][1], 100)],
   ['IVA UY 1000 al 22 % -> 1220; 1100 al 10 % con IVA -> base 1000', ok(t('iva-uruguay', { monto: 1000, tasa: 22, modo: 1 })[2][1], 1220) && ok(t('iva-uruguay', { monto: 1100, tasa: 10, modo: 2 })[0][1], 1000)],
+  ['IVA SV 100 -> 113; 113 con IVA -> base 100', ok(t('iva-el-salvador', { monto: 100, modo: 1 })[2][1], 113) && ok(t('iva-el-salvador', { monto: 113, modo: 2 })[0][1], 100)],
+  ['ITBIS DO 1000 -> 1180; 1180 con ITBIS -> base 1000', ok(t('itbis-republica-dominicana', { monto: 1000, modo: 1 })[2][1], 1180) && ok(t('itbis-republica-dominicana', { monto: 1180, modo: 2 })[0][1], 1000)],
+  ['IVA BO 100 -> 113; 113 con IVA -> neto 100', ok(t('iva-bolivia', { monto: 100, modo: 1 })[2][1], 113) && ok(t('iva-bolivia', { monto: 113, modo: 2 })[0][1], 100)],
+  ['IVA EC 100 -> 115; 115 con IVA -> base 100', ok(t('iva-ecuador', { monto: 100, modo: 1 })[2][1], 115) && ok(t('iva-ecuador', { monto: 115, modo: 2 })[0][1], 100)],
 ];
 checks.forEach(([n, r]) => console.log((r ? 'OK   ' : 'FALLA'), n));
 console.log('Páginas generadas:', C.length + 1, '->', OUT);
